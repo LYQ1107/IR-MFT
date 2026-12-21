@@ -8,7 +8,7 @@ import numpy as np
 from scipy.stats import rankdata
 
 from tools.mft_contour_support import views
-from tools.mft_low_score_diagnosis import load, PLAN, DATA, OUT, PROTO, digest, iou
+from tools.mft_low_score_diagnosis import load, PLAN, DATA, OUT, PROTO, digest, iou, annotations, keep_candidates
 
 
 def collect(seq, prefix):
@@ -30,14 +30,16 @@ def collect(seq, prefix):
 
 
 def evaluate(seq,packets):
-    labels = DATA/seq/'gt/gt.txt'
-    assert digest(labels)==PROTO['gt_hashes'][seq]
-    gt = np.loadtxt(labels,delimiter=',')
-    assert (gt[:,6:]==1).all()
-    gt[:,4:6] += gt[:,2:4]
+    gt = annotations(seq)
+    valid = []
     positives = []
     for f,(low,high,_) in enumerate(packets,1):
-        boxes = gt[gt[:,0]==f,2:6]
+        labels = gt[gt[:,0]==f]
+        boxes = labels[labels[:,7]==1,2:6]
+        keep = keep_candidates(np.vstack([high,low]),labels)
+        valid.append(keep[len(high):])
+        low = low[valid[-1]]
+        high = high[keep[:len(high)]]
         missed = ~(iou(high[:,:4],boxes)>=.5).any(0)
         positives.append((iou(low[:,:4],boxes[missed])>=.5).any(1))
     y = np.concatenate(positives)
@@ -45,7 +47,7 @@ def evaluate(seq,packets):
     outputs = dict(n=len(y),positive=count,auc={})
     if count and count<len(y):
         for k in packets[0][2]:
-            x = np.concatenate([p[2][k] for p in packets])
+            x = np.concatenate([p[2][k] for p in packets])[np.concatenate(valid)]
             outputs['auc'][k] = float((rankdata(x)[y].sum()-count*(count+1)/2)/(count*(len(y)-count)))
     return outputs
 
@@ -58,5 +60,5 @@ if __name__=='__main__':
         packets,sha = collect(seq,prefix)
         rows[seq] = dict(frames=len(packets),sha256=sha,**evaluate(seq,packets))
         print(seq,rows[seq],flush=True)
-    with (OUT/('contour_prefix.json' if prefix else 'contour_dev.json')).open('x') as f:
+    with (OUT/('contour_prefix_v2.json' if prefix else 'contour_dev_v2.json')).open('x') as f:
         json.dump(rows,f,indent=2)

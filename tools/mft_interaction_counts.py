@@ -6,7 +6,7 @@ import sys
 import cv2
 import numpy as np
 
-from tools.mft_low_score_diagnosis import OUT,DATA,PROTO,WORK,measure,digest,iou,load,coverage
+from tools.mft_low_score_diagnosis import OUT,DATA,PROTO,WORK,measure,digest,iou,load,coverage,annotations,keep_candidates
 
 
 def packets(split,seq,prefix):
@@ -42,23 +42,21 @@ def packets(split,seq,prefix):
 
 def summarize(split,seq,prefix):
     frames,sources = packets(split,seq,prefix)
-    label = DATA/seq/'gt/gt.txt'
-    assert digest(label)==PROTO['gt_hashes'][seq]
-    gt = np.loadtxt(label,delimiter=',')
-    assert (gt[:,6:]==1).all()
-    gt[:,4:6] += gt[:,2:4]
+    gt = annotations(seq)
     gt = gt[gt[:,0].argsort()]
     loc = gt[:,0].searchsorted(np.r_[frames,frames[-1]+1])
     totals = {name:defaultdict(Counter) for name in sources}
     for j,f in enumerate(frames):
-        gt_boxes = gt[loc[j]:loc[j+1],2:6]
+        labels = gt[loc[j]:loc[j+1]]
+        gt_boxes = labels[labels[:,7]==1,2:6]
         gray = cv2.imread(str(DATA/seq/'visible'/f'{f:06d}.jpg'),cv2.IMREAD_REDUCED_GRAYSCALE_4)
         strata = ['all','low_rms' if gray.std()<32 else 'normal_rms']
         if np.any(np.triu(iou(gt_boxes,gt_boxes),1)>.1):
             strata.append('overlap')
         def frame(key):
             off,d = sources[key]
-            return d[off[j]:off[j+1]]
+            data = d[off[j]:off[j+1]]
+            return data[keep_candidates(data,labels)]
         base = coverage(frame('CG3_source_RGB'),gt_boxes)
         for name in sources:
             d = frame(name)
@@ -75,5 +73,5 @@ if __name__=='__main__':
     cv2.setNumThreads(1)
     prefix = '--prefix' in sys.argv
     out = {s:{seq:summarize(s,seq,prefix) for seq in PROTO[s]} for s in ['dev','train']}
-    with (OUT/('counts_prefix.json' if prefix else 'counts_full.json')).open('x') as f:
+    with (OUT/('counts_prefix_v2.json' if prefix else 'counts_full_v2.json')).open('x') as f:
         json.dump(out,f,indent=2)

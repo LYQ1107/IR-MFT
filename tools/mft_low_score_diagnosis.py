@@ -29,6 +29,27 @@ def iou(a,b):
     return inter / np.maximum(1e-9,area(a)[:,None]+area(b)-inter)
 
 
+def annotations(seq):
+    if seq not in PROTO['dev']+PROTO['train']:
+        raise ValueError('Train and Dev only')
+    path = Path(PLAN['evaluation']['GT_root'])/'train'/seq/'gt/gt.txt'
+    assert digest(path)==PROTO['derived_gt_sha256']['train/'+seq]
+    gt = np.loadtxt(path,delimiter=',')
+    assert (gt[:,6]==1).all() and np.isin(gt[:,7],[1,8]).all()
+    gt[:,4:6] += gt[:,2:4]
+    return gt
+
+
+def keep_candidates(frame,labels):
+    keep = np.ones(len(frame),bool)
+    if np.any(labels[:,7]==8):
+        weights = iou(labels[:,2:6],frame[:,:4])
+        weights[weights<.5-np.finfo(float).eps] = 0
+        a,b = linear_sum_assignment(-weights)
+        keep[b[(labels[a,7]==8)&(weights[a,b]>0)]] = False
+    return keep
+
+
 def measure(boxes,scores,gt):
     hits = iou(boxes,gt) >= .5
     low = (scores > np.float32(.1)) & (scores < np.float32(.7))
@@ -75,16 +96,13 @@ def run(prefix=0):
     result = {}
     for seq in PROTO['dev']:
         sources = {name:load(seq,name) for name in MODELS}
-        gtfile = DATA/seq/'gt/gt.txt'
-        assert digest(gtfile)==PROTO['gt_hashes'][seq]
-        gt = np.loadtxt(gtfile,delimiter=',')
-        assert (gt[:,6:]==1).all(), 'Ignored annotations need a separate matching rule'
-        gt[:,4:6] += gt[:,2:4]
+        gt = annotations(seq)
         totals = {name:defaultdict(Counter) for name in sources}
         n = int(gt[:,0].max())
         assert all(len(row[0])==n+1 for row in sources.values())
         for f in range(1,(prefix or n)+1):
-            boxes = gt[gt[:,0]==f,2:6]
+            labels = gt[gt[:,0]==f]
+            boxes = labels[labels[:,7]==1,2:6]
             gray = cv2.imread(str(DATA/seq/'visible'/f'{f:06d}.jpg'),cv2.IMREAD_REDUCED_GRAYSCALE_4)
             assert gray is not None
             strata = ['all','low_rms' if gray.std()<32 else 'normal_rms']
@@ -93,6 +111,7 @@ def run(prefix=0):
             base = None
             for name,(offsets,det,_) in sources.items():
                 frame = det[offsets[f-1]:offsets[f]]
+                frame = frame[keep_candidates(frame,labels)]
                 row = measure(frame[:,:4],frame[:,4],boxes)
                 seen = coverage(frame,boxes)
                 if base is None:
@@ -105,7 +124,7 @@ def run(prefix=0):
         print(seq,flush=True)
     if not prefix:
         assert sum(v['counts'][MODELS[0]]['all']['frames'] for v in result.values())==4834
-    with (OUT/('paired_prefix.json' if prefix else 'paired_dev.json')).open('x') as f:
+    with (OUT/('paired_prefix_v2.json' if prefix else 'paired_dev_v2.json')).open('x') as f:
         json.dump(result,f,indent=2)
 
 
