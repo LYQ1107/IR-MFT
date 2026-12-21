@@ -114,13 +114,21 @@ def tail_reference(out):
     return str(folder)
 
 
-def run(split,prefix):
+def run(split,prefix,resume=False):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
     nets = models()
     out = OUT/('fish_tracker_'+split+('_prefix' if prefix else ''))
-    out.mkdir(exist_ok=False)
+    out.mkdir(exist_ok=resume)
     for seq in PROTO[split]:
+        audit = out/(seq+'.json')
+        if resume and audit.exists():
+            completed = json.loads(audit.read_text())
+            assert set(completed)=={k+'_'+v for k,v in trackers()}
+            for name,row in completed.items():
+                assert digest(out/name/'track_results'/(seq+'.txt'))==row['sha256']
+            print(seq,'restored',flush=True)
+            continue
         process(nets,seq,split,prefix,out)
     if not prefix:
         e = PLAN['evaluation']
@@ -135,6 +143,9 @@ def run(split,prefix):
 
 
 if __name__=='__main__':
+    if '--resume-train' in sys.argv:
+        run('train',False,True)
+        sys.exit(0)
     for split in ['dev','train']:
         run(split,True)
     for split in ['dev','train']:

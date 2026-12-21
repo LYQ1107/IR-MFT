@@ -4,7 +4,33 @@ import os
 import subprocess
 import sys
 import time
-from tools.mft_after_interaction import execute,out
+from tools.mft_interaction_queue import idle,out
+
+
+def execute(stage,jobs,devices):
+    todo = [cmd for group in jobs for cmd in group]
+    workers,completed = {},{}
+    while todo or workers:
+        for index,(seq,worker) in list(workers.items()):
+            if worker.poll() is not None:
+                completed[seq] = dict(index=index,code=worker.returncode)
+                del workers[index]
+                if worker.returncode:
+                    todo.clear()
+        free = idle()
+        for index,uuid in devices.items():
+            if not todo or index in workers or free.get(index)!=uuid:
+                continue
+            cmd = todo.pop(0)
+            seq = cmd[2]
+            with (out/'local'/f'{stage}_{seq}.log').open('x') as stream:
+                env = dict(os.environ,CUDA_DEVICE_ORDER='PCI_BUS_ID',CUDA_VISIBLE_DEVICES=index)
+                worker = subprocess.Popen([sys.executable,'-u',*cmd],stdout=stream,stderr=subprocess.STDOUT,env=env)
+            workers[index] = seq,worker
+        if todo or workers:
+            time.sleep(20)
+    (out/'local'/f'{stage}_exit.json').write_text(json.dumps(completed))
+    assert len(completed)==8 and not any(r['code'] for r in completed.values())
 
 
 def main():
