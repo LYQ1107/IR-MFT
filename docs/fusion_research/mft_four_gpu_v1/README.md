@@ -130,3 +130,5 @@ SN-013 对齐 IR 比 RGB 低 0.03886，甚至低于错位。BT-005 无实质提�
 [新身份关联与受保护补全 21 组 Dev 实验](fish_dev/README.md)已完成。原始 RGB 检测固定时，两项组合比不加模块低 2.098 HOTA，不进入 Test。
 
 [相同 21 组在 Train 末窗的结果](fish_train/README.md)显示密集序列的主要增益可由灰度和错位对照复现。
+
+[第二轮候选准入对照](support_dev/README.md)和[冻结 Test7 历史复核](historical_test/README.md)分别报告新验证和旧参考。
