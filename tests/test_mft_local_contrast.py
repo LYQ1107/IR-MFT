@@ -38,3 +38,15 @@ def test_causal_missing_and_trainable():
     x[1].fill_(100)
     y[1].zero_()
     assert torch.equal(full[0],model(*args)[0][0])
+
+
+def test_uncertainty_only_has_identical_budget_and_ablates_local_term():
+    branch = StructuralFactorial(channels=(4,),latent=2,radius=1,components='110')
+    ablation = LocalContrast(branch,use_contrast=False)
+    regular = LocalContrast(branch)
+    assert ablation.state_dict().keys()==regular.state_dict().keys()
+    x = torch.ones(1,4,5,5)
+    p = torch.zeros_like(x[:,:1])
+    valid = torch.ones_like(p,dtype=torch.bool)
+    assert not degradation_gate(x,p,valid,False).any()
+    assert degradation_gate(x,p,valid).all()

@@ -5,7 +5,7 @@ from torch.nn import functional as F
 
 
 @torch.no_grad()
-def degradation_gate(rgb, probability, valid):
+def degradation_gate(rgb, probability, valid, use_contrast=True):
     """Compare local RMS variation to the same frame's valid spatial average."""
     if probability.shape != rgb[:, :1].shape:
         raise ValueError('Expected one probability per RGB cell')
@@ -24,16 +24,19 @@ def degradation_gate(rgb, probability, valid):
     uncertainty = 4*p*(1-p)
     # A confident peak protects its immediate receptive neighbourhood.
     clear = F.max_pool2d(p,3,1,1) >= .7
+    if not use_contrast:
+        return mask*(~clear)*uncertainty
     return mask*(~clear)*(uncertainty + (1-uncertainty)*weak)
 
 
 class LocalContrast(nn.Module):
     """Use the same RGB-only gate for aligned and displaced responses."""
-    def __init__(self, branch):
+    def __init__(self, branch, use_contrast=True):
         super().__init__()
         if branch.components != '110':
             raise ValueError('Expected S+C without global R')
         self.branch = branch
+        self.use_contrast = use_contrast
         self.centered = True
 
     def forward(self, rgb, auxiliary, teacher_scores, query, key, query_valid, key_valid,
@@ -44,6 +47,6 @@ class LocalContrast(nn.Module):
                               key_valid, availability, null)
         result = []
         for x,y,p in zip(rgb,outputs,teacher_scores):
-            g = degradation_gate(x,p,query_valid)
+            g = degradation_gate(x,p,query_valid,self.use_contrast)
             result.append((x.float()+g*(y.float()-x.float())).to(x.dtype))
         return tuple(result)

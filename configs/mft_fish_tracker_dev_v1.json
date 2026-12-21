@@ -1,0 +1,16 @@
+{
+  "source": "CG3_source_RGB",
+  "coherence": 0.7,
+  "weight": 0.15,
+  "controls": ["rgb","gray","ir","roll","missing","masked"],
+  "cases": {
+    "base": [false,false,true,true],
+    "peripheral": [true,false,true,true],
+    "association": [false,true,true,true],
+    "both": [true,true,true,true],
+    "without_SOC": [true,true,false,true],
+    "without_ICH": [true,true,true,false]
+  },
+  "scope": "Isolation on unchanged original RGB detections. Compare same-capacity crop models. Missing routes to the RGB control. Masked uses the IR-trained network's primary branch alone. Actual image roll precedes crop extraction. No Test.",
+  "selection": "First compare against both matched controls on held-out Train tails and Dev COMBINED, require loss on both interventions. No Test selection."
+}

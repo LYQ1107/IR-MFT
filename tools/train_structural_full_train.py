@@ -28,10 +28,15 @@ def main():
     parser.add_argument('--seed', type=int, choices=[0], required=True)
     parser.add_argument('--smoke-steps', type=int, choices=[0, 20], default=0)
     parser.add_argument('--interaction', action='store_true')
+    parser.add_argument('--local-contrast', action='store_true')
     args = parser.parse_args()
+    if args.local_contrast:
+        args.interaction = True
     physical = os.environ.get('CUDA_VISIBLE_DEVICES')
     if args.interaction:
         interaction_path = ROOT / 'configs/mft_four_gpu_interaction.json'
+        if args.local_contrast:
+            interaction_path = ROOT / 'configs/mft_local_contrast_v1.json'
         extension = json.loads(interaction_path.read_text())
         slot = os.environ.get('MFT_INTERACTION_SLOT', physical)
         assert extension['assignments'][slot] == [args.cue, args.components]
@@ -85,6 +90,10 @@ def main():
     assert sha256(checkpoint) == parent['source_RGB_sha256']
     saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
     head, adapter = initialize_head_adapter(saved, config['architecture'], args.components, 'cuda')
+    if args.local_contrast:
+        from yolox.models.mft_local_contrast import LocalContrast
+        variant = extension['variants'][slot]
+        adapter = LocalContrast(adapter, use_contrast=variant=='local')
     encoder = initialize_encoder(saved, ROOT / 'exps/yolox_mft26ir_visible.py', 'cuda')
     del saved
     calibration_path = work / 'correlation_cache/calibration.json'
@@ -99,9 +108,12 @@ def main():
     out = work / 'structural_full_train_fit' / f'{args.cue}_{args.components}_s0'
     if args.interaction:
         out = Path(extension['external_root']) / out.name
+        if args.local_contrast:
+            out = out.with_name(variant+'_'+out.name)
         if not args.smoke_steps:
-            for cue, bits in extension['assignments'].values():
-                record = json.loads((out.parent / f'{cue}_{bits}_s0/smoke_20/full_train_complete.json').read_text())
+            for key,(cue,bits) in extension['assignments'].items():
+                prefix = extension['variants'][key]+'_' if args.local_contrast else ''
+                record = json.loads((out.parent / f'{prefix}{cue}_{bits}_s0/smoke_20/full_train_complete.json').read_text())
                 assert record['status'] == 'FULL_TRAIN_SMOKE20_VERIFIED'
                 assert record['interaction_sha256'] == sha256(interaction_path)
                 assert record['source_hashes']['tools/train_structural_full_train.py'] == sha256(Path(__file__))
@@ -116,6 +128,8 @@ def main():
         'yolox/models/structural_factorial_repair.py', 'yolox/models/structural_relative_repair.py',
         'yolox/models/structural_relative_losses.py', 'yolox/models/frozen_head_repair.py',
         'yolox/models/recoverable_curriculum.py']
+    if args.local_contrast:
+        names.append('yolox/models/mft_local_contrast.py')
     state = dict(status='FITTING_FULL_TRAIN_SAME_STRUCTURAL_ARCHITECTURE',
         cue=args.cue, variant=args.components, component_flags=FLAGS[args.components], seed=0,
         physical_gpu=physical, config_sha256=sha256(config_path), parent_sha256=sha256(parent_path),
@@ -135,6 +149,8 @@ def main():
         assert extension['updates'] == state['updates_registered']
         state['interaction_sha256'] = sha256(interaction_path)
         state['interaction_study'] = extension
+        if args.local_contrast:
+            state['local_gate'] = variant
     bridge = FullTrainLoopBridge(provider, sequences, state, table)
     dump(out / 'fitting_manifest.json', state)
     loop_args = copy.copy(args)
