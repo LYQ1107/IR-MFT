@@ -1,0 +1,16 @@
+{
+  "seed": 0,
+  "height": 48,
+  "width": 64,
+  "padding": 0.10,
+  "train_fraction": 0.8,
+  "stride": 8,
+  "pair_gaps_in_samples": [1,4,12],
+  "fit": "Train prefix only. Supervised paired GT crops. Same-sequence bidirectional retrieval with distinct co-visible competitors, random partial masks on queries. No GT at tracker inference.",
+  "controls": ["ir","rgb","gray"],
+  "interventions": ["missing","roll"],
+  "validation": "Hold out final fifth of each Train sequence. Frozen detector proposals only for online tracking. No GT crops from Dev or Test.",
+  "epochs": 12,
+  "lr": 0.0005,
+  "temperature": 0.08
+}

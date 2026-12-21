@@ -26,6 +26,8 @@ def idle():
     devices = {}
     for row in rows.splitlines():
         index, name, uuid, mem, busy = row.split(', ')
+        if index in os.environ.get('MFT_EXCLUDE_GPUS','').split(','):
+            continue
         if 'A100' in name and '40GB' in name and int(mem) < 64 and int(busy) == 0:
             devices[index] = uuid
     return devices
@@ -40,7 +42,7 @@ def main():
         while True:
             free = idle()
             if not mapping and len(free) >= 4:
-                chosen = sorted(free, key=lambda i: (i not in slots, int(i)))[:4]
+                chosen = sorted(free, key=lambda i: int(i))[:4]
                 mapping = dict(zip(slots, chosen))
             if mapping and all(i in free for i in mapping.values()):
                 break
