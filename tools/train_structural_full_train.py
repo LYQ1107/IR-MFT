@@ -27,9 +27,18 @@ def main():
     parser.add_argument('--components', choices=['111', '011', '101', '110'], required=True)
     parser.add_argument('--seed', type=int, choices=[0], required=True)
     parser.add_argument('--smoke-steps', type=int, choices=[0, 20], default=0)
+    parser.add_argument('--interaction', action='store_true')
     args = parser.parse_args()
     physical = os.environ.get('CUDA_VISIBLE_DEVICES')
-    assert physical in ['4', '5']
+    if args.interaction:
+        interaction_path = ROOT / 'configs/mft_four_gpu_interaction.json'
+        extension = json.loads(interaction_path.read_text())
+        slot = os.environ.get('MFT_INTERACTION_SLOT', physical)
+        assert extension['assignments'][slot] == [args.cue, args.components]
+        assert torch.cuda.device_count() == 1
+        assert str(torch.cuda.get_device_properties(0).uuid).removeprefix('GPU-') == os.environ['MFT_INTERACTION_UUID'].removeprefix('GPU-')
+    else:
+        assert physical in ['4', '5']
     plan_path = ROOT / 'configs/perceptual_mft_20261122.json'
     plan = json.loads(plan_path.read_text())
     work = Path(plan['work_root'])
@@ -40,7 +49,7 @@ def main():
     assert json.loads(gpu_proof_path.read_text())['status'] == 'COMPLETE_TWO_STEP_LIVE_GPU_OPTIMIZER_PARITY'
     study_path = ROOT / 'configs/perceptual_structural_fulltrain_study_20261123.json'
     study = json.loads(study_path.read_text())
-    assert any((r['cue'], r['components'], r['seed']) == (args.cue, args.components, 0) for r in study['fits'])
+    assert args.interaction or any((r['cue'], r['components'], r['seed']) == (args.cue, args.components, 0) for r in study['fits'])
     config_path = ROOT / study['configuration']
     config = json.loads(config_path.read_text())
     assert sha256(config_path) == study['configuration_sha256']
@@ -88,6 +97,14 @@ def main():
     fit = config['fit']
     optimizer = torch.optim.AdamW(adapter.parameters(), lr=fit['learning_rate'], weight_decay=fit['weight_decay'])
     out = work / 'structural_full_train_fit' / f'{args.cue}_{args.components}_s0'
+    if args.interaction:
+        out = Path(extension['external_root']) / out.name
+        if not args.smoke_steps:
+            for cue, bits in extension['assignments'].values():
+                record = json.loads((out.parent / f'{cue}_{bits}_s0/smoke_20/full_train_complete.json').read_text())
+                assert record['status'] == 'FULL_TRAIN_SMOKE20_VERIFIED'
+                assert record['interaction_sha256'] == sha256(interaction_path)
+                assert record['source_hashes']['tools/train_structural_full_train.py'] == sha256(Path(__file__))
     if args.smoke_steps:
         out = out / 'smoke_20'
     out.mkdir(parents=True, exist_ok=True)
@@ -114,6 +131,10 @@ def main():
         updates_registered=20736, Dev_fit_rows=0, Test_read=False,
         no_image_or_FPN_disk_cache=True, geometry='Exact frozen currentRGB decoded geometry; semantic loss only.')
     assert state['trainable_parameters'] == study['trainable_parameters'] == 145600
+    if args.interaction:
+        assert extension['updates'] == state['updates_registered']
+        state['interaction_sha256'] = sha256(interaction_path)
+        state['interaction_study'] = extension
     bridge = FullTrainLoopBridge(provider, sequences, state, table)
     dump(out / 'fitting_manifest.json', state)
     loop_args = copy.copy(args)
