@@ -30,6 +30,21 @@ def specification():
     return dict(models=rows)
 
 
+def local_specification():
+    config = json.loads((ROOT/'configs/mft_local_contrast_v1.json').read_text())
+    rows = [dict(id='CG3_source_RGB',cue='rgb',baseline=True)]
+    for slot,(cue,bits) in config['assignments'].items():
+        gate = config['variants'][slot]
+        name = f'{gate}_{cue}_{bits}_s0'
+        row = dict(id=name,cue=cue,components=bits,variant='no_cycle',local_gate=gate,
+                   epoch=72,checkpoint=str(Path(config['external_root'])/name/'epoch72.pt'))
+        rows.append(row)
+        if cue=='ir':
+            for intervention in ('IR_image_spatial_roll','unavailable'):
+                rows.append(dict(row,id=name+'_'+intervention,intervention=intervention))
+    return dict(models=rows)
+
+
 def window(seq,split,prefix):
     if split not in ('train','dev') or seq not in PROTO[split]:
         raise ValueError('Train and Dev only')
@@ -102,11 +117,15 @@ def predict(batch,model,loaded,spec,bound):
     return result
 
 
-def run(split,seq,prefix):
+def run(split,seq,prefix,local=False):
+    folder = OUT/'local' if local else OUT
+    if local:
+        codes = json.loads((folder/'fit_exit.json').read_text())
+        assert len(codes)==4 and not any(codes.values())
     frames = window(seq,split,prefix)
-    output = OUT/('interaction_prefix' if prefix else 'interaction_predictions')/split/seq
+    output = folder/('interaction_prefix' if prefix else 'interaction_predictions')/split/seq
     if not prefix:
-        check = json.loads((OUT/'interaction_prefix'/split/seq/'complete.json').read_text())
+        check = json.loads((folder/'interaction_prefix'/split/seq/'complete.json').read_text())
         assert check['frames']==8 and check['code']==digest(Path(__file__))
     proof = json.loads((OUT/'fit_exit.json').read_text())
     gpu = os.environ['CUDA_VISIBLE_DEVICES']
@@ -119,7 +138,7 @@ def run(split,seq,prefix):
     torch.cuda.set_per_process_memory_fraction(.45,0)
     cv2.setNumThreads(1)
     plan,study,study_path,config,config_path,_ = context()
-    spec = specification()
+    spec = local_specification() if local else specification()
     model,loaded,info,_ = load_bundle(spec,plan,study,study_path,config,config_path)
     calibration = json.loads((WORK/'correlation_cache/calibration.json').read_text())
     assert calibration['config_sha256']==config['parent_plan_sha256']
@@ -159,5 +178,6 @@ if __name__=='__main__':
     parser.add_argument('split',choices=['dev','train'])
     parser.add_argument('sequence')
     parser.add_argument('--prefix',action='store_true')
+    parser.add_argument('--local',action='store_true')
     args = parser.parse_args()
-    run(args.split,args.sequence,args.prefix)
+    run(args.split,args.sequence,args.prefix,args.local)

@@ -16,3 +16,11 @@ def test_registered_pairs():
     for cue in ('ir','rgb','gray'):
         assert {row['components'] for row in rows if row['cue']==cue}=={'111','101','110'}
     assert all(row['epoch']==72 for row in rows)
+
+
+def test_local_budget_interventions():
+    from tools.mft_interaction_inference import local_specification
+    rows = local_specification()['models'][1:]
+    assert len(rows)==8 and len({r['checkpoint'] for r in rows})==4
+    assert all(r['epoch']==72 and r['components']=='110' for r in rows)
+    assert sum(r.get('intervention')=='unavailable' for r in rows)==2

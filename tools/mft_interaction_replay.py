@@ -21,15 +21,15 @@ def tracker(det,offsets):
     return rows
 
 
-def replay(name,check=False):
-    out = OUT/('dev_replay_check' if check else 'dev_replay')/name
+def replay(name,check=False,root=OUT):
+    out = root/('dev_replay_check' if check else 'dev_replay')/name
     out.mkdir(parents=True,exist_ok=False)
     manifests = {}
     for seq in PROTO['dev']:
         if check:
             offsets,det,sha = load(seq,name)
         else:
-            source = OUT/'interaction_predictions/dev'/seq
+            source = root/'interaction_predictions/dev'/seq
             info = json.loads((source/'complete.json').read_text())
             assert not info['GT_read'] and not info['future_frame_input']
             sha = info['outputs'][name]['sha256']
@@ -64,6 +64,10 @@ def replay(name,check=False):
 if __name__=='__main__':
     if '--check' in sys.argv:
         print(replay('FT_ir_110_s0_e72_raw',True))
+    elif '--local' in sys.argv:
+        from tools.mft_interaction_inference import local_specification
+        results = {m['id']:replay(m['id'],root=OUT/'local') for m in local_specification()['models']}
+        (OUT/'local/dev_hota.json').write_text(json.dumps(results,indent=2))
     else:
         results = {m['id']:replay(m['id']) for m in specification()['models']}
         contrasts = {}

@@ -76,6 +76,13 @@ def load_bundle(spec, plan, study, study_path, config, config_path):
             assert meta['component_flags'] == FLAGS[bits]
             assert meta['full_train_address_sha256'] == study['semantic_address_sha256']
             assert meta['Train_frames'] == 27251 and meta['source_RGB_sha256'] == parent['source_RGB_sha256']
+            if row.get('local_gate'):
+                from yolox.models.mft_local_contrast import LocalContrast
+                assert meta['local_gate']==row['local_gate']
+                assert meta['interaction_sha256']==sha256(ROOT/'configs/mft_local_contrast_v1.json')
+                model_path = 'yolox/models/mft_local_contrast.py'
+                assert meta['source_hashes'][model_path]==sha256(ROOT/model_path)
+                adapter = LocalContrast(adapter,use_contrast=row['local_gate']=='local')
             adapter.load_state_dict(saved['adapter'], strict=True)
             info.update(checkpoint_sha256=sha256(path), metadata=meta,
                         full_fit_proof_sha256=sha256(fit_proof_path))
