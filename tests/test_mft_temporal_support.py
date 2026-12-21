@@ -22,3 +22,17 @@ def test_two_votes_and_exact_missing():
         assert len(out['ir'])==(2 if f==3 else 1)
     with pytest.raises(ValueError):
         engine.update('A',5,d,packet)
+
+
+def test_local_geometry_gate_and_missing():
+    from tools.mft_local_joint import local_evidence
+    ref = np.array([[10,10,40,40,.8],[100,100,150,150,.45]],np.float32)
+    d = ref.copy()
+    d[1,4] += .01
+    assert local_evidence(d,ref).tolist()==[False,True]
+    assert not local_evidence(ref,ref).any()
+    assert not local_evidence(d,ref[:1]).any()
+    engine = TemporalSupport(['base','ir'])
+    for f in range(1,4):
+        out = engine.update('A',f,d,{},positive=dict(ir=local_evidence(d,ref)))
+    assert len(out['ir'])==2 and len(out['base'])==1

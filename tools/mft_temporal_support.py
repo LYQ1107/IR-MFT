@@ -25,7 +25,7 @@ def support(d,other):
 
 
 class TemporalSupport:
-    def __init__(self):
+    def __init__(self,selected=None):
         self.shadow = ProposalConfirmation()
         counter = [0]
         args = SimpleNamespace(track_thresh=.6,track_buffer=30,match_thresh=.9,mot20=False)
@@ -33,12 +33,14 @@ class TemporalSupport:
         self.history = {}
         self.publishers = {}
         for name in [*C['frontends'],'count','ir_no_SOC','ir_no_ICH','ir_no_deficit','base']:
+            if selected is not None and name not in selected:
+                continue
             self.publishers[name] = PeripheralPublisher(dict(
                 kind='reference' if name=='base' else 'unconditional',
                 explain=name!='ir_no_SOC',handoff=name!='ir_no_ICH'))
         self.sequence = None
 
-    def update(self,seq,frame,d,aux):
+    def update(self,seq,frame,d,aux,*,positive=None):
         if frame!=self.core.frame_id+1 or (self.sequence and seq!=self.sequence):
             raise ValueError('Use a new engine per sequence and consecutive frames')
         self.sequence = seq
@@ -49,7 +51,10 @@ class TemporalSupport:
         proposals = {t.track_id:t.proposal_index for t in tracks}
         explained = covered_fraction(d[:,:4],d[sorted(assigned),:4])
         self.shadow.update(seq,frame,d)
-        positive = {name:support(d,values) for name,values in aux.items()}
+        if positive is None:
+            positive = {name:support(d,values) for name,values in aux.items()}
+        else:
+            assert not aux and all(v.shape==(len(d),) and v.dtype==bool for v in positive.values())
         previous = self.history
         self.history = {}
         records = []
