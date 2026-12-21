@@ -17,7 +17,7 @@ from yolox.tracker.byte_tracker import BYTETracker
 
 
 @torch.inference_mode()
-def single(bgr,ir,teacher,adapter,config,stats):
+def single(bgr,ir,teacher,adapter,config,stats,with_reference=False):
     hw = config['inference_input_hw']
     def to_gpu(array):
         return torch.from_numpy(array[None]).cuda()
@@ -45,7 +45,10 @@ def single(bgr,ir,teacher,adapter,config,stats):
     null = head_predictions(teacher.head,adapter(*args,null=True))[0]
     pred = decoded_relative_response(current,null,raw,anchors,True,config['architecture']['semantic_logit_bound'])
     outputs,_ = indexed_postprocess(pred,1,.1,.7)
-    return detections(outputs[0],ratio)
+    detected = detections(outputs[0],ratio)
+    if with_reference:
+        return detected,detections(postprocess(anchors.clone(),1,.1,.7)[0],ratio)
+    return detected
 
 
 def main():

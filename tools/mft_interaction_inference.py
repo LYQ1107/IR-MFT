@@ -57,10 +57,10 @@ def window(seq,split,prefix):
     return range(first,min(n+1,first+8) if prefix else n+1)
 
 
-def prepare(seq,split,frames,hw,stats):
+def prepare(seq,split,frames,hw,stats,*,data=DATA):
     batch = []
     for frame in frames:
-        rgb = cv2.imread(str(DATA/seq/'visible'/f'{frame:06d}.jpg'))
+        rgb = cv2.imread(str(data/seq/'visible'/f'{frame:06d}.jpg'))
         ir = cv2.imread(str(Path(PLAN['generated_ir_root'])/split/seq/'infrared_diffv2ir'/f'{frame:06d}.png'),-1)
         assert ir is not None and ir.shape==rgb.shape[:2] and ir.dtype==np.uint8
         gray = cv2.cvtColor(rgb,cv2.COLOR_BGR2GRAY)
