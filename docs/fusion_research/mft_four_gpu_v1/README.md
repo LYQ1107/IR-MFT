@@ -1,6 +1,8 @@
 # 阶段一 · 低分候选在什么场景有效
 
-固定 11 月 DiffV2IR、Protocol V2、seed 0。伪红外是 RGB 派生的生成先验。此处只复核已经导出的检测框。新实验尚未提交 Test7 评测。历史 ByteTrack 29.529，PP 32.496，距 34.529 还差 2.033 HOTA。独立通过双重验证的多模态创新仍为 0。
+[最终中文报告](FINAL_ZH.md) · [30 组完整 Test7 表格](matrix_test/README.md) · [逐段 47 项指标](matrix_test/metrics47.csv)
+
+以下按执行顺序记录各阶段，阶段内状态为当时进度。固定 11 月 DiffV2IR、Protocol V2、seed 0。伪红外是 RGB 派生的生成先验。此处只复核已经导出的检测框。新实验尚未提交 Test7 评测。历史 ByteTrack 29.529，PP 32.496，距 34.529 还差 2.033 HOTA。独立通过双重验证的多模态创新仍为 0。
 
 ## 完整 Dev · BT-005 和 SN-013
 
