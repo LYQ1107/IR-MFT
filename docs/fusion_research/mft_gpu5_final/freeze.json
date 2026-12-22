@@ -1,0 +1,480 @@
+{
+  "selection_metrics": {
+    "train": {
+      "plain": {
+        "HOTA": 42.243538389639376,
+        "DetA": 56.723126386686914,
+        "AssA": 31.647905027278828,
+        "IDF1": 52.43911605532171,
+        "MOTA": 66.57482062282713,
+        "IDSW": 349.0
+      },
+      "q999": {
+        "HOTA": 42.67169913245393,
+        "DetA": 57.08136818066571,
+        "AssA": 32.07649005487346,
+        "IDF1": 53.56030999536332,
+        "MOTA": 67.57341519343146,
+        "IDSW": 272.0
+      },
+      "q99": {
+        "HOTA": 43.35690519096204,
+        "DetA": 57.04539876352545,
+        "AssA": 33.17661858917286,
+        "IDF1": 54.320917556211676,
+        "MOTA": 67.58266143945558,
+        "IDSW": 274.0
+      },
+      "fish": {
+        "HOTA": 43.16759377536605,
+        "DetA": 56.970498135844934,
+        "AssA": 32.88890561271784,
+        "IDF1": 53.78930534921792,
+        "MOTA": 67.57896294104594,
+        "IDSW": 273.0
+      }
+    },
+    "dev": {
+      "plain": {
+        "HOTA": 52.656893742864206,
+        "DetA": 70.00377943137212,
+        "AssA": 39.64968568790195,
+        "IDF1": 64.01274928230708,
+        "MOTA": 91.76083166526765,
+        "IDSW": 109.0
+      },
+      "q999": {
+        "HOTA": 52.66302421384494,
+        "DetA": 70.0081850574534,
+        "AssA": 39.65642801747915,
+        "IDF1": 64.02462989650203,
+        "MOTA": 91.75006995114182,
+        "IDSW": 109.0
+      },
+      "q99": {
+        "HOTA": 52.41658825008679,
+        "DetA": 70.02711703823108,
+        "AssA": 39.27760155050928,
+        "IDF1": 65.02467356653129,
+        "MOTA": 91.75006995114182,
+        "IDSW": 109.0
+      },
+      "fish": {
+        "HOTA": 51.68209656194942,
+        "DetA": 70.14078140759842,
+        "AssA": 38.12852877335587,
+        "IDF1": 61.965588016943975,
+        "MOTA": 91.75222229396698,
+        "IDSW": 108.0
+      }
+    }
+  },
+  "eligible_scores": {
+    "q999": 60.60822342678678
+  },
+  "winner": "q999",
+  "selected": {
+    "view": "ir",
+    "encoder": "archive",
+    "quantile": "q999",
+    "archive": true,
+    "shape": true,
+    "peripheral": true,
+    "CDG": true,
+    "SOC": true,
+    "ICH": true,
+    "fragment": true
+  },
+  "cases": {
+    "ByteTrack": {
+      "view": "base",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": false,
+      "shape": false,
+      "peripheral": false,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "SC": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": false,
+      "shape": false,
+      "peripheral": false,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "SC_Archive_Shape": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": false,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "Ours": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "no_SOC": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": false,
+      "ICH": true,
+      "fragment": true
+    },
+    "no_ICH": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": false,
+      "fragment": true
+    },
+    "no_CDG": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": false,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "no_archive": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": false,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "no_shape": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": false,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "no_fragment": {
+      "view": "ir",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": false
+    },
+    "Ours_rgb": {
+      "view": "rgb",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "Ours_gray": {
+      "view": "gray",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "Ours_roll": {
+      "view": "roll",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "Ours_missing": {
+      "view": "missing",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "Ours_base": {
+      "view": "base",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": true,
+      "shape": true,
+      "peripheral": true,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    },
+    "missing_ByteTrack": {
+      "view": "missing",
+      "encoder": "archive",
+      "quantile": "q999",
+      "archive": false,
+      "shape": false,
+      "peripheral": false,
+      "CDG": true,
+      "SOC": true,
+      "ICH": true,
+      "fragment": true
+    }
+  },
+  "dev": {
+    "ByteTrack": {
+      "HOTA": 47.579162182711485,
+      "DetA": 68.86372038648315,
+      "AssA": 32.90774504597584,
+      "IDF1": 55.86523870347929,
+      "MOTA": 90.20038311702288,
+      "IDSW": 94.0
+    },
+    "SC": {
+      "HOTA": 50.14246119008203,
+      "DetA": 68.38054144361773,
+      "AssA": 36.80322538373507,
+      "IDF1": 59.80401795955822,
+      "MOTA": 90.12935580379244,
+      "IDSW": 93.0
+    },
+    "SC_Archive_Shape": {
+      "HOTA": 52.675555192358416,
+      "DetA": 70.01107062026598,
+      "AssA": 39.67308873050403,
+      "IDF1": 64.05794251630452,
+      "MOTA": 91.7758980650438,
+      "IDSW": 98.0
+    },
+    "Ours": {
+      "HOTA": 52.66302421384494,
+      "DetA": 70.0081850574534,
+      "AssA": 39.65642801747915,
+      "IDF1": 64.02462989650203,
+      "MOTA": 91.75006995114182,
+      "IDSW": 109.0
+    },
+    "no_SOC": {
+      "HOTA": 52.6288493244863,
+      "DetA": 69.97352771721704,
+      "AssA": 39.625308271917845,
+      "IDF1": 63.954807188972254,
+      "MOTA": 91.68765200921203,
+      "IDSW": 108.0
+    },
+    "no_ICH": {
+      "HOTA": 52.65895749875564,
+      "DetA": 70.0039765521592,
+      "AssA": 39.65280053480282,
+      "IDF1": 64.0180793921132,
+      "MOTA": 91.74791760831665,
+      "IDSW": 110.0
+    },
+    "no_CDG": {
+      "HOTA": 52.63216590100777,
+      "DetA": 70.00618896242766,
+      "AssA": 39.613755897887025,
+      "IDF1": 63.868434505487336,
+      "MOTA": 91.59294892490476,
+      "IDSW": 135.0
+    },
+    "no_archive": {
+      "HOTA": 51.72462142154617,
+      "DetA": 70.25857756401132,
+      "AssA": 38.130783763502215,
+      "IDF1": 60.35634743875279,
+      "MOTA": 91.7629840080928,
+      "IDSW": 103.0
+    },
+    "no_shape": {
+      "HOTA": 51.14527411967597,
+      "DetA": 68.16989776505402,
+      "AssA": 38.40405306911839,
+      "IDF1": 63.428533997117775,
+      "MOTA": 90.1185940896666,
+      "IDSW": 107.0
+    },
+    "no_fragment": {
+      "HOTA": 52.656893742864206,
+      "DetA": 70.00377943137212,
+      "AssA": 39.64968568790195,
+      "IDF1": 64.01274928230708,
+      "MOTA": 91.76083166526765,
+      "IDSW": 109.0
+    },
+    "Ours_rgb": {
+      "HOTA": 50.48378890659062,
+      "DetA": 70.42934985162168,
+      "AssA": 36.24651431556124,
+      "IDF1": 58.60718765337841,
+      "MOTA": 91.89427692042788,
+      "IDSW": 111.0
+    },
+    "Ours_gray": {
+      "HOTA": 48.223281817199066,
+      "DetA": 69.9928465020627,
+      "AssA": 33.27924070050921,
+      "IDF1": 54.332838816650664,
+      "MOTA": 91.46811304104517,
+      "IDSW": 124.0
+    },
+    "Ours_roll": {
+      "HOTA": 51.1775455970165,
+      "DetA": 70.2714938428588,
+      "AssA": 37.31512019608204,
+      "IDF1": 59.50371720832742,
+      "MOTA": 91.74576526549149,
+      "IDSW": 102.0
+    },
+    "Ours_missing": {
+      "HOTA": 48.45391921617821,
+      "DetA": 70.62813924377409,
+      "AssA": 33.28207280040541,
+      "IDF1": 56.85953658855871,
+      "MOTA": 91.80172617894578,
+      "IDSW": 107.0
+    },
+    "Ours_base": {
+      "HOTA": 48.45391921617821,
+      "DetA": 70.62813924377409,
+      "AssA": 33.28207280040541,
+      "IDF1": 56.85953658855871,
+      "MOTA": 91.80172617894578,
+      "IDSW": 107.0
+    },
+    "missing_ByteTrack": {
+      "HOTA": 47.579162182711485,
+      "DetA": 68.86372038648315,
+      "AssA": 32.90774504597584,
+      "IDF1": 55.86523870347929,
+      "MOTA": 90.20038311702288,
+      "IDSW": 94.0
+    }
+  },
+  "seed": 0,
+  "physical_gpu": 5,
+  "uuid": "GPU-f07a0798-7ddc-ec7c-a27c-d47124bbfe81",
+  "artifacts": {
+    "tools/mft5_tracker.py": "873a897ebe6497362e0c9dcc66d3f48a0a63a3f215daf642fa1be1e6c52423cb",
+    "tools/mft5_audit.py": "bb99d40069878d01c8be40fb5d72bc70500d1314e3dc56723e1045115e987b4f",
+    "tools/mft5_replay.py": "0f9d3361edac1404534b2c4470e66b214585a2363583dc2c3b2151f9bc8755af",
+    "tools/mft5_bank.py": "6dd8ef0c82a0d679221c05111186a91687c50dd3ac25993ab7b88a8d62ba3f35",
+    "tools/mft5_eval.py": "0bf5177281a31f6e76561f1ae94e3ed5116f6ab242e77b8196f7e919f2dcc06d",
+    "tools/mft5_time.py": "b40699c3fd9e2680a32c46e971a782fc22952baa4801c5731cbd68e53ec5ace7",
+    "tools/mft5_freeze.py": "2474d21fbb7e7564009307c28f51df2e40d433fbdc088021dbe3dd18137f070c",
+    "tests/test_mft5.py": "33f46d4481b0ce84ad93305c179b29f02ba22d92705eb0c4a4b787a1722f2f16",
+    "docs/fusion_research/mft_gpu5_final/PREREG_ZH.md": "3e97c34f7ed2417ed2f051c21014204a2106f1465fe169de3080d4972bc3faac",
+    "configs/mft_final_diagnostic.json": "e9e61ee95a26c5c0f97569ec221e9a3196df2f61f53eb7ab5841866d0d3f1cd6",
+    "configs/mft_fish_crop_v1.json": "a98c189215f37e298240a3c6880861348237faa6bb33f99c4e0766550d6c487b",
+    "configs/mft_temporal_support_v2.json": "00057019f18fb90afbd5ffc1437677cb7d3653562ac650444050201f5c7a2a14",
+    "configs/cfp/protocol_v2.json": "fe3db8e991facfcd74981f76aa5c2271c18a9554386501eb2c2dd30a12bf6c60",
+    "yolox/models/mft_fish_identity.py": "a3a56191ad5a60b492f95819e933ac71b0ed9dcd030aff8bb202bc9b951eec2a",
+    "yolox/tracker/byte_tracker.py": "1a19bde221fc65bbca11d3c45cb2acbe571705510e3f94bfbaca95571d409f1a",
+    "tools/extract_structural_full_train.py": "87905acea951663d949641a67d36f0231734399362dd9f038a0a07b0cde19a45",
+    "tools/mft_final_matrix.py": "32d22eacde1fdc13c6ad309520b5aa7344cc8f85ce7ec73d016dc4c07f5c7bce",
+    "tools/mft_matrix_queue.py": "2426ac3f2c3fcc38469aa7467de28a940f7d38cb7f1c3e236c8a153c1d094ac7",
+    "tools/mft_matrix_eval.py": "301913ebc3b6349fef23a4b764dffe5299c49dbefc2e3d5398dab68e41c71373",
+    "tools/mft_final_test_frames.py": "1a365e4b3e906a33eeb146638c2f73b0b9477e55828d16d8fb7d23ac7d58c9e6",
+    "tools/mft_low_score_diagnosis.py": "bc2461ab96cdc4a642d07c7109517b2f4638f1bb36ea2a8b6cf73b769b80b99a",
+    "tools/mft_interaction_inference.py": "f4f4d6768b3ebf6b363190a35899517212909e5ac121ea55448553206342dd9a",
+    "tools/mft_fish_tracker.py": "2462019e3593c841735b35b92d8ad5e0af47052eceb714a0a2f0ba89c6b36da3",
+    "tools/mft_fish_dev.py": "c47a019a7cc9930a589a2d13781a998fa9f01f3b72d3200156ef5c1af7352d4e",
+    "tools/mft_fish_crops.py": "64c1fb31923fa715c670b9d57e750f72313f52891d2a427245277525b58f2a80",
+    "tools/mft_temporal_support.py": "ece1072845dd55bf0203db37e28722f98ddc695378bf660eb4ca3a5b3ae1b07b",
+    "tools/mft_protected_peripheral.py": "bcbc55653b2ba59b9773c45f19b5d3e3d6f04a6691a72682bad3ccf62130f5d8",
+    "tools/mft_report_matrix.py": "b48d21348ba8c53a8f8b50c9f301522a3f6c562a4ae5df5a4aaa91e0f925e87d",
+    "tools/mft_proposal_quality.py": "7ad3672373d569a5ad668f8db912b240a80cc91941c73b28d4716fef633a94e4",
+    "tools/mft_archive_reasoning.py": "6fe048612b5315f8107224ed33064ca9be8b3254de520bb24d650841fbb29557",
+    "tools/mft_candidate_risk_teacher.py": "0ecae559c38dda27ca38fb63d43e593df7af72f2556b33e72e965f65b8a52266",
+    "tools/mft_candidate_risk_features.py": "dd80b1d661ccf8c86f658fd75780eaad3217e29ad2332bebb80a4ff87b7cbc8b",
+    "tools/mft_online_cost.py": "3221614f078cc447e6b3809cc41970d10c4978a793ad3342fdb8c3bae28c8fee",
+    "tools/extract_perceptual_mft_features.py": "082143e0b178db7c1eacda5a524d8c95b161bffedad91b6fac7fcb05f206d81f",
+    "tools/eval_mft26ir.py": "b6e414379131b31910aef4440213da09516a8b1e78d34b508dc65bd3807d8562",
+    "configs/perceptual_mft_20261122.json": "388e636d45840f3da8eae44cde2efc4731eeceadc7c169a39f19bf30488ecc03",
+    "yolox/tracker/perceptual_features.py": "417e2f5c0e737d50a0844e84c03ba12a440451f0b9cc0317103b71883243ea70",
+    "docs/fusion_research/mft_gpu5_final/selection_train/metrics47.csv": "b6a6e87ed7722d77eeea5bd77152340081d5228cb45b34c76674a2cee7f89eb3",
+    "docs/fusion_research/mft_gpu5_final/selection_dev/metrics47.csv": "fcb918c1cfaed9eff447d99c8a793ae489a67c7d10d45cf090d863ae6b3a7714",
+    "docs/fusion_research/mft_gpu5_final/validation_dev/metrics47.csv": "a3052ff95265d9f721dc0aabb606bd6702caa3c312204d3582aed417c3e869aa",
+    "docs/fusion_research/mft_gpu5_final/engineering.json": "75e745551c06c0d971e3e7525a044682c147f236f83f66d59cc39917ce90d9e5",
+    "tools/structural_grid.py": "92db9305998db1a4e460812b3890719da04a6eccdcba495b9e7f7dc6bcc52a3c",
+    "tools/structural_correspondence.py": "316c30b82df3a196fc48c3c87e6d18ac697b5a128a790f4979445107657f6e81",
+    "tools/structural_relative_inference.py": "7ad3f61217f0116d5d213ca8af6634f1eff008ed2e0be962ac68d164615dcbee",
+    "tools/extract_structural_relative.py": "c1bc3d25b0a9c6c957b06b7077effd44db2ea9a2335f589fcdcaa071f5c154f1",
+    "tools/indexed_postprocess.py": "e109824bee98fb25bd31d60a24a44400656c610597ab1efaf1672903040e919a",
+    "yolox/models/structural_factorial_repair.py": "af99564db8ccebb9af50069f1779be562ffd6ee70648e1985a79a04eb207b849",
+    "yolox/models/frozen_head_repair.py": "b874f5a360b57627743c37508a9c73b691ade28dc64a88780ed91f8a3a19cf09",
+    "yolox/tracker/foveated_regions.py": "fab1541821d8535ccfef8d434d0f2b7fc6ceb6ad87650e332e5ee15f7ba97d18",
+    "configs/perceptual_correlation_repair_20261123.json": "faf2b7b77a2700c90cf4c8233f65c14ef9d2dce47ce0dd00d45a5cb2d5a447fb",
+    "/var/tmp/liuyeqiang_ir_mft_perceptual_20261122/archive_reasoning_20261127/private_models.json": "746336c5bac6b5c907c6765a3b71103bfe8804d97dbc48e3c46bfe44266eae7c",
+    "/var/tmp/liuyeqiang_ir_mft_perceptual_20261122/tracklet_permanence_20261127_r2/Train_thresholds.json": "c1dd3fcb91626063f0a20f5c5df04800a1a2ce24a0945b650b9bc069eed5ad83",
+    "/data3/liuyeqiang/IR-MFT_assets/cfp/phase1/reid_rgb_seed0/epoch12.pt": "2f7e5dc81517b17994b4ad9f77abd32fbcb0547e33bfd3638312580c2f885908",
+    "/data3/liuyeqiang/IR-MFT/docs/fusion_research/mft_four_gpu_v1/matrix_dev/freeze.json": "e6793cd9ab72a27d937524c98c2e45ad31afe5c34c0e18cd9d3a4448a5d4fa6a",
+    "/var/tmp/liuyeqiang_ir_mft_perceptual_20261122/correlation_cache/calibration.json": "0cfd93575bd5e01bbd1f011202e85f7faad7cbcfc4599c0283e5f17e27bc9d0f",
+    "/data3/liuyeqiang/IR-MFT_assets/pseudo_ir_budget_extension_20261121/train_rgb_matched/best_dev_ema_fp16.pth.tar": "fc27f6bbfb961d409247a765c8704b2dd83121a0160df672933b81d36aa27e46",
+    "/var/tmp/liuyeqiang_mft_four_gpu_v1/fish_rgb.pt": "706004388ea9799afebaaff90430815b152e616a4849e3b1b099a01ed3625e94",
+    "/var/tmp/liuyeqiang_ir_mft_perceptual_20261122/structural_full_train_fit/ir_110_s0/epoch72.pt": "ad7f93510e82c32cf247adb04d16e37451f3713703503fbf13091bed5cff3102",
+    "/var/tmp/liuyeqiang_mft_four_gpu_v1/rgb_110_s0/epoch72.pt": "c12955fd743f1e6a4d10073e9ce72919660315b21ddc4365b99940653ba1ae13",
+    "/var/tmp/liuyeqiang_mft_four_gpu_v1/gray_110_s0/epoch72.pt": "510546ca883afd716c6cb042b13753452a9cbb48420f729d45eaa9c9620d15e2"
+  },
+  "created": "2026-12-22T06:13:21.972576+00:00",
+  "rule": "0289108",
+  "test_policy": "all cases, no reselection"
+}
