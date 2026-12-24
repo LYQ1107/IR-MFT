@@ -1,0 +1,170 @@
+{
+  "created": "2026-12-24T22:35:54.380523+08:00",
+  "protocol_sha256": "fe3db8e991facfcd74981f76aa5c2271c18a9554386501eb2c2dd30a12bf6c60",
+  "derived_sha256": {
+    "train/BT-001": "88b18b21c0a8081d1481ad092d5633b6d3783ac6c90b4506ae6719df7f569537",
+    "train/BT-003": "8dd19218384d88f248d79548315e6fbbdb126fed407daae45afc7bcd487ee660",
+    "train/BT-005": "ab10cc48623cd848043471af199661bc29ded2a899c333b8a4a83bd2ce05b30f",
+    "train/MSK-002": "0274259cb4e0def37563551c76bb140fe571f8e42fd7b9c75c86430957e38b3e",
+    "train/PF-001": "85305e1d45b79c730dbd010ed2d807701411d1730ddc82fc0c5b63a25bd6aa5f",
+    "train/SN-001": "ee9e1176399bd611aefa675fc3e4b9b2da71ddabae5e4656dd443de6ef2f294f",
+    "train/SN-013": "83c2ea13b5d68c2084ec283a7d14ff669296674c824881b11beb8ca0f38c592e",
+    "train/SN-015": "8530124374f8e6c04f80c312ff816f93b5ee67253bd8ca6eb93d4de82b722cb0",
+    "test/BT-002": "82700a2d426753f29a2e5bea4fd7856228b7bef66e53e47bfc7bb862dbe7178a",
+    "test/BT-004": "70af9c7db9d0a0a6557f6f5eac3c7b5be321c99337d3703ed8e325dc2dd4208a",
+    "test/MSK-003": "e13d79cca3088630923c68b0ccb3ae39feadf122512bc7e2b715535f314998dd",
+    "test/PF-002": "12e8497f6d7ffae09e47eb3b71845351e634433004e939db77fbe868751cff28",
+    "test/SN-009": "245e52f6ce48c4ec41e63537dde273175bb1f6f05067b979a2b4dc99cf82b534",
+    "test/SN-011": "cdc95a375ab254f170980006dc647b53e8bd5be51181eaad06f104fe4f916c7d",
+    "test/SN-014": "39f5c354bf3b904055d96874c1dacd9a8114fa0fda1c9df1f5d71db993a12dc4"
+  },
+  "splits": {
+    "train": {
+      "frames": {
+        "BT-001": 3000,
+        "BT-003": 243,
+        "MSK-002": 1754,
+        "PF-001": 15000,
+        "SN-001": 684,
+        "SN-015": 6570
+      },
+      "annotations": 217201,
+      "manifest_sha256": "9c0907ef7ef4364f088d706115537d0bf08d1e8c6acbc2d89f45f4a21dcc6eed"
+    },
+    "dev": {
+      "frames": {
+        "BT-005": 1834,
+        "SN-013": 3000
+      },
+      "annotations": 0,
+      "manifest_sha256": "6aa2a43d5b0a39409b8a937cdebd99afaf9cdeb605eee7102e7e4e6cc8367145"
+    },
+    "test": {
+      "frames": {
+        "BT-002": 493,
+        "BT-004": 763,
+        "MSK-003": 629,
+        "PF-002": 3000,
+        "SN-009": 4500,
+        "SN-011": 4500,
+        "SN-014": 2100
+      },
+      "annotations": 0,
+      "manifest_sha256": "7d944ff879bfddcb119ad391387ca133e3d64b48654cdf623ecdc43275ed0d5e"
+    }
+  },
+  "upstream": {
+    "PFTrack": {
+      "url": "https://github.com/wqw123wqw/PFTrack.git",
+      "commit": "c4f04dbfa3ae7260f4f654b6f66dd66dd14522db",
+      "license": "MIT, NOTICE",
+      "needs": "DLA34 + DCNv2",
+      "licenses": {
+        "LICENSE": "302bcc17cc1e7b1b03124fb5b27eace0274b1ce82107aa50cda2c176abc218b6",
+        "NOTICE": "b76d6def5287526f81e9ad581d0aebb0a9bc849cc68ef604a5fbed1aa000b102"
+      }
+    },
+    "RGB-T-MOT": {
+      "url": "https://github.com/ydhcg-BoBo/RGB-T-MOT.git",
+      "commit": "7811ab0ff8d10d4bd619de94de5b177475b2e4f9",
+      "license": "no top-level license found; DCNv2 separate",
+      "needs": "MCTrack, DLA34 + DCNv2",
+      "licenses": {
+        "src/lib/model/networks/DCNv2/LICENSE": "d18f40e96874f214a602be74a2160008e37fc1d8f29600bcdd65d669babd2cb2"
+      }
+    },
+    "TrackTrack": {
+      "url": "https://github.com/kamkyu94/TrackTrack.git",
+      "commit": "ee7f1c5fcbdcac48ed8bfab38d52c0006bf304da",
+      "license": "MIT",
+      "needs": "online tracker + fish RGB ReID",
+      "licenses": {
+        "LICENSE": "f45308e8b2709a77ef9391f5ddff5a0cc5b5dc871e0a7ddb68011ff333566350"
+      }
+    },
+    "TOPICTrack": {
+      "url": "https://github.com/holmescao/TOPICTrack.git",
+      "commit": "e7b260f41a92fbe94419ce448aa7b53fe80a6814",
+      "license": "MIT",
+      "needs": "online tracker + fish RGB ReID",
+      "licenses": {
+        "LICENSE": "f85c14ed74b06c39014a426f765fa28f2ac80d36100ca7388a0659b0785c620c"
+      }
+    },
+    "PlugTrack": {
+      "url": "https://github.com/VisualScienceLab-KHU/PlugTrack.git",
+      "commit": "12cf0695e2c583b8180ab503e925d8bb11ee7716",
+      "license": "no top-level license found",
+      "needs": "external TrackSSM or DiffMOT + compatible trained plugin weights; verify availability",
+      "licenses": {}
+    },
+    "HATReID-MOT": {
+      "url": "https://github.com/MCG-NJU/HATReID-MOT.git",
+      "commit": "3eb440c288bdc5e8548a49c43107f6543c74b264",
+      "license": "Apache-2.0; HAT-SORT MIT",
+      "needs": "training-free HAT-SORT, fish RGB ReID",
+      "licenses": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "HAT-SORT/LICENSE": "e9d83751678cbaba6dfba902ea39215c423d93425e58f8450d6001f7261696f9"
+      }
+    }
+  },
+  "root": "/data3/liuyeqiang/datasets/mft26-ir",
+  "ir": "/data3/liuyeqiang/nas/A100/IR-MFT/diffv2ir_final_20261104/full_generation",
+  "seed": 0,
+  "reference": "323fc7e",
+  "selection": "Complete Dev COMBINED HOTA maximum, ties earliest or first listed. Freeze before Test7; no tuning on Test. Original detector trained on 8 including Dev. All new training strictly Train6.",
+  "A": "fixed YOLOX-X original bank, RGB fish vectors. Official online association only, no AFLink/GSI/post hoc interpolation. Use official default/general MOT settings; confidence 0.6 then 0.4 if tunable. TrackTrack ReID then disabled if supported. HAT-SORT training free. PlugTrack needs released compatible weights + base.",
+  "B": {
+    "arch": "official DLA34, generic ImageNet init, 1 fish category, 256x448 (shared memory budget), Adam 0.000125, previous heatmap + ltrb_amodal + same_aug; official 0.4 track, 0.5 pre",
+    "PFTrack": {
+      "gpus": [
+        6,
+        7
+      ],
+      "effective_batch": 12,
+      "epochs": 30,
+      "decay": 24,
+      "dev": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ]
+    },
+    "MCTrack": {
+      "gpus": [
+        8,
+        9
+      ],
+      "effective_batch": 48,
+      "epochs": 20,
+      "decay": 10,
+      "dev": [
+        5,
+        10,
+        15,
+        20
+      ]
+    }
+  },
+  "evaluation": {
+    "GT_root": "/data3/liuyeqiang/IR-MFT_assets/cfp/protocol_v2/gt",
+    "TrackEval_root": "/data3/liuyeqiang/IR-MFT_assets/vendor/VUP-PFTrack",
+    "detector_confidence": 0.1,
+    "detector_NMS": 0.7,
+    "detector_size": [
+      800,
+      1440
+    ],
+    "original_tracker_threshold": 0.6,
+    "original_tracker_buffer": 30,
+    "original_tracker_match_threshold": 0.9,
+    "frame_rate": 25,
+    "minimum_box_area": 100,
+    "aggregation": "Official TrackEval combine_sequences; no frame or difficult-sequence exclusion."
+  },
+  "disk_reserve_GiB": 40
+}
