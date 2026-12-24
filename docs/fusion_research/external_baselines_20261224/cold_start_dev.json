@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-25T02:29:11.073181+08:00",
+  "stage": "After MCTrack epoch 5 full Dev; before other B validation and before all Test7 inference",
+  "evidence": {
+    "mot": {
+      "BT-005": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n_frames": 1834,
+        "n_rows": 0
+      },
+      "SN-013": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n_frames": 3000,
+        "n_rows": 0
+      }
+    },
+    "actual_frames": 4834,
+    "clear_frames": {
+      "BT-005": 0,
+      "SN-013": 0,
+      "COMBINED": 0
+    },
+    "official_sha256": "8a35b9798481c55fce91fe71966bce398683610009b09d82d368d629cf43041a",
+    "reevaluation_sha256": "8a35b9798481c55fce91fe71966bce398683610009b09d82d368d629cf43041a",
+    "columns": 276,
+    "rows": 3,
+    "byte_equal": true,
+    "mot_unchanged": true,
+    "checked": [
+      "frames",
+      "positive areas",
+      "unique frame/ID",
+      "GT and MOT SHA256",
+      "19 HOTA identities",
+      "IDF1",
+      "MOTA"
+    ]
+  },
+  "early_result": "Complete 4834 Dev frames; zero outputs. CLEAR returns early for a sequence with no predictions. Original CSV unchanged. On the first two Dev frames cold-start max confidence was 0.1073 / 0.1200 against official 0.4.",
+  "primary": "Keep preregistered checkpoint choice and official thresholds for both methods, including zero results. No changes to tracking networks or training.",
+  "supplement": "Only if every registered Dev checkpoint for a method produces zero detections: also try one explicitly secondary calibration on its final epoch with native --track_thresh 0.1 --new_thresh 0.1 --pre_thresh 0.1 --out_thresh 0.1. Same two Dev clips. If Dev HOTA > 0 lock and test as a separately labelled sensitivity result. Never replace registered rows.",
+  "test_used": false
+}
