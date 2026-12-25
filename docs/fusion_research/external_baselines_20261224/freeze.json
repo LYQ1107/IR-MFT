@@ -1,0 +1,572 @@
+{
+  "cold_start_sha256": "95221ce56fa241899b8bbcd473c70ac5cff87ec8b37439b91f7daf7bcb99cc9b",
+  "A_dev_freeze_sha256": "7fb87278c0b70a7b4235e50bffe6575051c61fa3273525a7fad6e0e24ced1eab",
+  "utc": "2026-12-25T06:53:04.965821+00:00",
+  "prereg_sha256": "de66949609ebb131eb3105c4e7652325381206cfca7551915ec5815eff920a26",
+  "selection": "Complete Dev COMBINED HOTA maximum, ties earliest or first listed. Freeze before Test7; no tuning on Test. Original detector trained on 8 including Dev. All new training strictly Train6.",
+  "methods": {
+    "TrackTrack": {
+      "dev": {
+        "0.6": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 46.73435137922771,
+            "DetA": 70.52672022077097,
+            "AssA": 31.01426100332127,
+            "IDF1": 54.74120172604463,
+            "MOTA": 91.5778825251286,
+            "IDSW": 89.0
+          },
+          "raw_sha256": "1efc607153adb28b7e6e7b56fe842fb4deea45f54794d8d118885591640ab298"
+        },
+        "0.4": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 42.76956164280117,
+            "DetA": 69.07049466997502,
+            "AssA": 26.541342720458626,
+            "IDF1": 46.33302460264231,
+            "MOTA": 89.45352015669056,
+            "IDSW": 155.0
+          },
+          "raw_sha256": "c70c3d172fc52177990f032c6bfd880b178fc59935630d675892c2e5836ae4d0"
+        }
+      },
+      "chosen": 0.6,
+      "upstream": "ee7f1c5fcbdcac48ed8bfab38d52c0006bf304da",
+      "config": {
+        "implementation": "Tracker",
+        "init_thr": "det_thr+0.10",
+        "match_thr": 0.7,
+        "max_time_lost": 30,
+        "min_len": 3,
+        "penalty_p": 0.2,
+        "penalty_q": 0.4,
+        "reduce_step": 0.05,
+        "tai_thr": 0.55,
+        "cmc": "identity per frame (no fish camera motion file)",
+        "secondary": "same as primary, no extra high-NMS proposals",
+        "reid": "required by official iterative_assignment"
+      }
+    },
+    "TOPICTrack": {
+      "dev": {
+        "0.6": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 41.53044837122199,
+            "DetA": 69.33232994478968,
+            "AssA": 24.94554668036905,
+            "IDF1": 43.94821000266501,
+            "MOTA": 90.11644174684143,
+            "IDSW": 180.0
+          },
+          "raw_sha256": "519136333db6b4a57a2501ddcbe51fecc5859fb367469ca0d6b55d73147af9fd"
+        },
+        "0.4": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 40.834520094811374,
+            "DetA": 69.75210922884952,
+            "AssA": 23.98819373710119,
+            "IDF1": 42.41342533138889,
+            "MOTA": 90.3531994576096,
+            "IDSW": 336.0
+          },
+          "raw_sha256": "77775ab024ea5d5a633d6931da1942368e4eeac73f2d79550f5db1b7509b8aa1"
+        }
+      },
+      "chosen": 0.6,
+      "upstream": "e7b260f41a92fbe94419ce448aa7b53fe80a6814",
+      "config": {
+        "implementation": "OCSort",
+        "AARM": true,
+        "TOPIC": true,
+        "new_kf_off": true,
+        "alpha_gate": 0.3,
+        "gate": 0.3,
+        "gate2": 0.3,
+        "iou_threshold": 0.2,
+        "w_assoc_emb": 0.75,
+        "min_hits": 3,
+        "max_age": 15,
+        "low": 0.4
+      }
+    },
+    "PlugTrack": {
+      "dev": {
+        "0.6": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 45.26376608008905,
+            "DetA": 70.49027082900233,
+            "AssA": 29.114605897690645,
+            "IDF1": 50.437646243175315,
+            "MOTA": 91.47241772669551,
+            "IDSW": 122.0
+          },
+          "raw_sha256": "33e50ba2da397cc3a3703a11f76635a75e933569061b70835af7fa87cece966b"
+        },
+        "0.4": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 37.79966220217179,
+            "DetA": 68.80652097976699,
+            "AssA": 20.845698687674794,
+            "IDF1": 35.82466032176696,
+            "MOTA": 88.54953617012117,
+            "IDSW": 252.0
+          },
+          "raw_sha256": "04c158fd6886d2c4b86a8d7a45f989a25fdf94049aec51c3eaf7bec62d0bd125"
+        }
+      },
+      "chosen": 0.6,
+      "upstream": "12cf0695e2c583b8180ab503e925d8bb11ee7716",
+      "config": {
+        "implementation": "PlugTrack(DiffMOT)",
+        "base_url": "https://github.com/Kroery/DiffMOT",
+        "base_commit": "eada72e74e54c153b30674d277b97882edc568b8",
+        "base_license": "MIT",
+        "config": "configs/mot17_test.yaml",
+        "fps": 25,
+        "weights": "plugtrack_diffmot_mot17",
+        "url": "https://drive.google.com/drive/folders/10wlyUog-jtK87P4TFUKNEKOLuxjPBdJi",
+        "file_id": "19oPPnBks-3aMFQrrs5dH0tvy1j2A1X5Z",
+        "sha256": "903e17a4c65a877b17feb2cd0cc1ad1a8aecaf7fbf1931da7f3fe6c4ed3858d3",
+        "strict": true,
+        "adapter": "absolute normalized xywh to host batched residual, suppress unsupported device kwarg in D2MP_OB",
+        "low": 0.1,
+        "w_assoc_emb": 2.2,
+        "aw_param": 1.7
+      }
+    },
+    "HATReID-MOT": {
+      "dev": {
+        "0.6": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 37.56229031572403,
+            "DetA": 69.42918275100519,
+            "AssA": 20.369388048828903,
+            "IDF1": 40.480248040196585,
+            "MOTA": 90.54691031187447,
+            "IDSW": 239.0
+          },
+          "raw_sha256": "43934b4f9c978e8d928112c270356f2f7e52e39011a51a5dc9f446df065d15bd"
+        },
+        "0.4": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 33.618961921497224,
+            "DetA": 68.83854727662043,
+            "AssA": 16.484606134132747,
+            "IDF1": 32.75977939686163,
+            "MOTA": 88.05234497750801,
+            "IDSW": 596.0
+          },
+          "raw_sha256": "9995cf8f1335c04ec3031165ae1b753b97da5c5ca7de4a0157b23b67d4da737e"
+        }
+      },
+      "chosen": 0.6,
+      "upstream": "3eb440c288bdc5e8548a49c43107f6543c74b264",
+      "config": {
+        "implementation": "HAT-SORT EmaHatReID",
+        "newborn_thresh": "same as det_thresh via -1",
+        "ema_alpha": 0.1,
+        "cos_sim_thresh": 0.7,
+        "disappear_tolerance": 100,
+        "use_all_zero_filter": true,
+        "use_transfer": true,
+        "transferred_similarity_alpha": 0.9,
+        "transfer_hist_len": 60,
+        "transfer_factor_thresh": 4.0,
+        "use_standard_scaler": true,
+        "use_sample_average": true,
+        "history_queue_type": "FIFOQueue",
+        "history_weight_decay_ratio": 0.9,
+        "history_weight_min": 0.0,
+        "fit": "online on history, CPU, no pretrained HAT weights"
+      }
+    },
+    "PFTrack": {
+      "dev": {
+        "5": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 19.279042353306767,
+            "DetA": 43.893017728480736,
+            "AssA": 8.61231490602123,
+            "IDF1": 18.01734122139794,
+            "MOTA": 38.34829211596823,
+            "IDSW": 673.0
+          },
+          "raw_sha256": "d0fea5175db47b69fa3119ec3479cd131a1cd1e79e480d06e399f8210215571a"
+        },
+        "10": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 22.598205189341915,
+            "DetA": 49.08007331037578,
+            "AssA": 10.535701270484696,
+            "IDF1": 21.80293501048218,
+            "MOTA": 52.409547792772436,
+            "IDSW": 456.0
+          },
+          "raw_sha256": "8221fd0f26a2217ddfffafb9fcf22af6b8a32ba33e69c711b8b600aa90928d51"
+        },
+        "15": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 26.068812816681618,
+            "DetA": 55.03686012437875,
+            "AssA": 12.528697248062448,
+            "IDF1": 24.44795468162754,
+            "MOTA": 64.01282796323798,
+            "IDSW": 397.0
+          },
+          "raw_sha256": "2497144a28321a4dbb9bd31fb5f5698e96efa4ab31ddaf0440ff58fcfc2ffd54"
+        },
+        "20": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 23.577851591077497,
+            "DetA": 53.15529292962974,
+            "AssA": 10.634557260787489,
+            "IDF1": 23.472924347115832,
+            "MOTA": 57.81838531241256,
+            "IDSW": 434.0
+          },
+          "raw_sha256": "c27cde7707f860fef458a33ce23529b4c019402d7fa4a8e6fb56bbae1f750aab"
+        },
+        "25": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 27.07072880971521,
+            "DetA": 55.99041228360654,
+            "AssA": 13.208744826420643,
+            "IDF1": 26.740462803006125,
+            "MOTA": 65.48503045565097,
+            "IDSW": 313.0
+          },
+          "raw_sha256": "af4e056d4a461e0b85b543be1a83902ec5ad1dc8ecf3e723f836cd8c37239153"
+        },
+        "30": {
+          "inference_frames": 4834,
+          "clear_frames": 4834.0,
+          "metrics": {
+            "HOTA": 26.099293893874574,
+            "DetA": 56.92332195628402,
+            "AssA": 12.084088968624252,
+            "IDF1": 24.593742420567548,
+            "MOTA": 68.36701749854717,
+            "IDSW": 309.0
+          },
+          "raw_sha256": "fdf1f40c84ca6ae18675137ee88094aee6b4ad3e1eb3a8273027589150278289"
+        }
+      },
+      "chosen": 25,
+      "upstream": "c4f04dbfa3ae7260f4f654b6f66dd66dd14522db",
+      "config": {
+        "gpus": [
+          6,
+          7
+        ],
+        "effective_batch": 12,
+        "epochs": 30,
+        "decay": 24,
+        "dev": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      },
+      "weights_sha256": "5a50f61aa29853903eec9ac6a0d6611f52b250db8f2c062f8a217dea57648f50",
+      "microbatch": 6,
+      "accumulation_per_worker_DDP": 1,
+      "accumulation_single": 2,
+      "training_launch_history": [
+        "2026-12-25T00:53:06.329190 PFTrack launch 2 1246496",
+        "2026-12-25T01:09:06.344463 PFTrack heartbeat expired 2 1246496",
+        "2026-12-25T01:09:07.719262 PFTrack exit 2 1",
+        "2026-12-25T01:09:27.743233 PFTrack launch 3 1268940",
+        "2026-12-25T01:21:57.751486 PFTrack heartbeat expired 3 1268940",
+        "2026-12-25T01:21:59.028365 PFTrack exit 3 1",
+        "2026-12-25T01:22:19.048901 PFTrack launch 4 1285940",
+        "2026-12-25T01:34:49.068884 PFTrack heartbeat expired 4 1285940",
+        "2026-12-25T01:34:50.342353 PFTrack exit 4 1",
+        "2026-12-25T01:35:10.362990 PFTrack launch 5 1304511",
+        "2026-12-25T01:47:40.381874 PFTrack heartbeat expired 5 1304511",
+        "2026-12-25T01:47:41.354308 PFTrack exit 5 1",
+        "2026-12-25T01:48:01.375526 PFTrack launch 6 1321036",
+        "2026-12-25T03:03:01.429334 PFTrack heartbeat expired 6 1321036",
+        "2026-12-25T03:03:01.430732 PFTrack exit 6 -15",
+        "2026-12-25T03:03:21.451571 PFTrack launch 7 1420227",
+        "2026-12-25T03:13:51.459857 PFTrack heartbeat expired 7 1420227",
+        "2026-12-25T03:13:55.145655 PFTrack exit 7 -15",
+        "2026-12-25T03:14:15.158368 PFTrack launch 8 1435377",
+        "2026-12-25T03:24:45.163825 PFTrack heartbeat expired 8 1435377",
+        "2026-12-25T03:24:47.951540 PFTrack exit 8 -15",
+        "2026-12-25T03:25:07.976612 PFTrack launch 9 1452552",
+        "[suspend PFTrack after 3min no output] 2026-12-25T03:30:21+08:00",
+        "2026-12-25T03:30:23.273387 PFTrack exit 9 -15",
+        "2026-12-25T03:30:35.105168 PFTrack launch 10 1462443",
+        "2026-12-25T03:36:35.111559 PFTrack heartbeat expired 10 1462443",
+        "2026-12-25T03:36:36.433019 PFTrack exit 10 -15",
+        "2026-12-25T03:36:46.445245 PFTrack launch 11 1472390",
+        "2026-12-25T03:40:16.452885 PFTrack heartbeat expired 11 1472390",
+        "2026-12-25T03:40:17.729571 PFTrack exit 11 -15",
+        "2026-12-25T03:40:27.745293 PFTrack launch 12 1478679",
+        "2026-12-25T03:44:57.754340 PFTrack heartbeat expired 12 1478679",
+        "2026-12-25T03:44:58.875323 PFTrack exit 12 -15",
+        "2026-12-25T03:45:08.886826 PFTrack launch 13 1487282",
+        "2026-12-25T03:48:38.890417 PFTrack heartbeat expired 13 1487282",
+        "2026-12-25T03:48:39.708536 PFTrack exit 13 -15",
+        "2026-12-25T03:48:49.719720 PFTrack launch 14 1493125",
+        "2026-12-25T04:01:34.738781 PFTrack heartbeat expired 14 1493125",
+        "2026-12-25T04:01:34.743284 PFTrack exit 14 -15",
+        "2026-12-25T04:01:44.754792 PFTrack launch 15 1512318",
+        "2026-12-25T04:11:29.763918 PFTrack heartbeat expired 15 1512318",
+        "2026-12-25T04:11:29.767560 PFTrack exit 15 -15",
+        "2026-12-25T04:11:39.778421 PFTrack launch 16 1526224",
+        "2026-12-25T04:15:24.781645 PFTrack heartbeat expired 16 1526224",
+        "2026-12-25T04:15:24.782988 PFTrack exit 16 -15",
+        "2026-12-25T04:15:34.794121 PFTrack launch 17 1532034",
+        "2026-12-25T04:19:19.797587 PFTrack heartbeat expired 17 1532034",
+        "2026-12-25T04:19:19.804751 PFTrack exit 17 -15",
+        "2026-12-25T04:19:29.817521 PFTrack launch 18 1540484",
+        "2026-12-25T11:31:15.451655 PFTrack heartbeat expired 18 1540484",
+        "2026-12-25T11:31:15.466723 PFTrack exit 18 -15",
+        "2026-12-25T11:31:25.508911 PFTrack launch 19 2214452",
+        "2026-12-25T11:31:39.185010 PFTrack exit 19 1",
+        "2026-12-25T11:31:39.186603 PFTrack startup precheck failed; waiting for safe window",
+        "2026-12-25T11:36:49.298254 PFTrack launch 20 2225901",
+        "2026-12-25T11:53:34.345870 PFTrack heartbeat expired 20 2225901",
+        "2026-12-25T11:53:34.369912 PFTrack exit 20 -15",
+        "2026-12-25T11:53:44.384227 PFTrack launch 21 2260791",
+        "2026-12-25T11:58:14.399857 PFTrack heartbeat expired 21 2260791",
+        "2026-12-25T11:58:16.928258 PFTrack exit 21 -15",
+        "2026-12-25T11:58:26.942369 PFTrack launch 22 2268771",
+        "2026-12-25T12:02:26.948388 PFTrack heartbeat expired 22 2268771",
+        "2026-12-25T12:02:30.380734 PFTrack exit 22 -15",
+        "2026-12-25T12:02:40.394648 PFTrack launch 23 2278277",
+        "2026-12-25T12:09:25.406364 PFTrack heartbeat expired 23 2278277",
+        "2026-12-25T12:09:28.900428 PFTrack exit 23 -15",
+        "2026-12-25T12:09:38.913590 PFTrack launch 24 2291205",
+        "2026-12-25T12:16:39.185130 PFTrack heartbeat expired 24 2291205",
+        "2026-12-25T12:16:41.459444 PFTrack exit 24 -15",
+        "2026-12-25T12:16:51.579156 PFTrack launch 25 2303929",
+        "2026-12-25T12:21:21.599421 PFTrack heartbeat expired 25 2303929",
+        "2026-12-25T12:21:24.130331 PFTrack exit 25 -15",
+        "2026-12-25T12:21:34.193353 PFTrack launch 26 2312745",
+        "2026-12-25T12:59:04.286137 PFTrack heartbeat expired 26 2312745",
+        "2026-12-25T12:59:04.299553 PFTrack exit 26 -15",
+        "2026-12-25T12:59:14.378292 PFTrack launch 27 2386894",
+        "2026-12-25T13:03:44.386945 PFTrack heartbeat expired 27 2386894",
+        "2026-12-25T13:03:44.391340 PFTrack exit 27 -15",
+        "2026-12-25T13:03:54.405179 PFTrack launch 28 2396572",
+        "2026-12-25T13:13:09.431891 PFTrack heartbeat expired 28 2396572",
+        "2026-12-25T13:13:09.434248 PFTrack exit 28 -15",
+        "2026-12-25T13:13:19.451209 PFTrack launch 29 2416900",
+        "2026-12-25T13:13:38.272390 PFTrack exit 29 1",
+        "2026-12-25T13:13:38.275417 PFTrack startup precheck failed; waiting for safe window",
+        "2026-12-25T13:18:48.387956 PFTrack launch 30 2427211",
+        "2026-12-25T13:18:48.603975 PFTrack exit 30 1",
+        "2026-12-25T13:18:48.604427 PFTrack startup precheck failed; waiting for safe window",
+        "2026-12-25T13:23:58.716424 PFTrack launch 31 2436156",
+        "2026-12-25T14:52:15.722135 PFTrack exit 31 0"
+      ],
+      "mode": "DDP through attempt 5, then single rank if recovery required"
+    },
+    "MCTrack": {
+      "dev": {
+        "5": {
+          "inference_frames": 4834,
+          "clear_frames": 0.0,
+          "metrics": {
+            "HOTA": 0.0,
+            "DetA": 0.0,
+            "AssA": 0.0,
+            "IDF1": 0.0,
+            "MOTA": 0.0,
+            "IDSW": 0.0
+          },
+          "raw_sha256": "8a35b9798481c55fce91fe71966bce398683610009b09d82d368d629cf43041a"
+        },
+        "10": {
+          "inference_frames": 4834,
+          "clear_frames": 0.0,
+          "metrics": {
+            "HOTA": 0.0,
+            "DetA": 0.0,
+            "AssA": 0.0,
+            "IDF1": 0.0,
+            "MOTA": 0.0,
+            "IDSW": 0.0
+          },
+          "raw_sha256": "8a35b9798481c55fce91fe71966bce398683610009b09d82d368d629cf43041a"
+        },
+        "15": {
+          "inference_frames": 4834,
+          "clear_frames": 3000.0,
+          "metrics": {
+            "HOTA": 0.05917106882982667,
+            "DetA": 0.0551571504548361,
+            "AssA": 0.06461916140438735,
+            "IDF1": 0.02579535683576956,
+            "MOTA": -0.07102731323045135,
+            "IDSW": 12.0
+          },
+          "raw_sha256": "5e1b1d7780bf578025e5ff4c5fbe34ef8a5bd10cf4c3089f606dbc333605c0aa"
+        },
+        "20": {
+          "inference_frames": 4834,
+          "clear_frames": 3000.0,
+          "metrics": {
+            "HOTA": 0.04126605642093202,
+            "DetA": 0.02752471887796935,
+            "AssA": 0.06480427558756441,
+            "IDF1": 0.021510927551196008,
+            "MOTA": -0.01937108542648673,
+            "IDSW": 4.0
+          },
+          "raw_sha256": "0520cd4512f36b7dc0c487ad3679f4368779e471d4b3c37d73da12aee13fbb9d"
+        }
+      },
+      "chosen": 15,
+      "upstream": "7811ab0ff8d10d4bd619de94de5b177475b2e4f9",
+      "config": {
+        "gpus": [
+          8,
+          9
+        ],
+        "effective_batch": 48,
+        "epochs": 20,
+        "decay": 10,
+        "dev": [
+          5,
+          10,
+          15,
+          20
+        ]
+      },
+      "weights_sha256": "074457b4bd69f35180b3501896c3058079124e49d5c2be5c4bce911442f14ddd",
+      "microbatch": 12,
+      "accumulation_per_worker_DDP": 2,
+      "accumulation_single": 4,
+      "training_launch_history": [
+        "2026-12-25T00:53:06.309357 MCTrack launch 2 1246489",
+        "2026-12-25T01:09:06.320406 MCTrack heartbeat expired 2 1246489",
+        "2026-12-25T01:09:07.745635 MCTrack exit 2 1",
+        "2026-12-25T01:09:27.768392 MCTrack launch 3 1268947",
+        "2026-12-25T01:21:57.775820 MCTrack heartbeat expired 3 1268947",
+        "2026-12-25T01:21:59.015249 MCTrack exit 3 1",
+        "2026-12-25T01:22:19.038033 MCTrack launch 4 1285936",
+        "2026-12-25T01:34:49.045938 MCTrack heartbeat expired 4 1285936",
+        "2026-12-25T01:34:50.328950 MCTrack exit 4 1",
+        "2026-12-25T01:35:10.351944 MCTrack launch 5 1304507",
+        "2026-12-25T02:26:44.718237 MCTrack exit 5 1",
+        "2026-12-25T02:27:46.700343 MCTrack launch 6 1372211",
+        "2026-12-25T03:02:46.718490 MCTrack heartbeat expired 6 1372211",
+        "2026-12-25T03:02:46.720899 MCTrack exit 6 -15",
+        "2026-12-25T03:03:06.742809 MCTrack launch 7 1419791",
+        "2026-12-25T03:14:36.752016 MCTrack heartbeat expired 7 1419791",
+        "2026-12-25T03:14:36.755568 MCTrack exit 7 -15",
+        "2026-12-25T03:14:56.779216 MCTrack launch 8 1436551",
+        "2026-12-25T03:24:56.785957 MCTrack heartbeat expired 8 1436551",
+        "2026-12-25T03:24:56.789945 MCTrack exit 8 -15",
+        "2026-12-25T03:25:16.813271 MCTrack launch 9 1452840",
+        "[manual test suspend MCTrack after 3min no output] 2026-12-25T03:29:37+08:00",
+        "2026-12-25T03:29:37.882257 MCTrack exit 9 -15",
+        "2026-12-25T03:31:50.097606 MCTrack launch 10 1464217",
+        "2026-12-25T03:36:50.109074 MCTrack heartbeat expired 10 1464217",
+        "2026-12-25T03:36:50.115089 MCTrack exit 10 -15",
+        "2026-12-25T03:37:00.127979 MCTrack launch 11 1472731",
+        "2026-12-25T03:40:30.131951 MCTrack heartbeat expired 11 1472731",
+        "2026-12-25T03:40:30.133735 MCTrack exit 11 -15",
+        "2026-12-25T03:40:40.145773 MCTrack launch 12 1479096",
+        "2026-12-25T03:44:55.159461 MCTrack heartbeat expired 12 1479096",
+        "2026-12-25T03:44:55.166991 MCTrack exit 12 -15",
+        "2026-12-25T03:45:05.178309 MCTrack launch 13 1487020",
+        "[isolate one physical card during PFTrack Dev] 2026-12-25T03:46:09+08:00",
+        "2026-12-25T03:46:09.572790 MCTrack exit 13 -15",
+        "2026-12-25T03:55:48.652451 MCTrack launch 14 1503717",
+        "2026-12-25T04:01:18.661124 MCTrack heartbeat expired 14 1503717",
+        "2026-12-25T04:01:18.665495 MCTrack exit 14 -15",
+        "2026-12-25T04:01:28.676300 MCTrack launch 15 1512040",
+        "2026-12-25T04:04:58.682748 MCTrack heartbeat expired 15 1512040",
+        "2026-12-25T04:04:58.684548 MCTrack exit 15 -15",
+        "2026-12-25T04:05:08.696881 MCTrack launch 16 1517538",
+        "2026-12-25T04:09:53.701698 MCTrack heartbeat expired 16 1517538",
+        "2026-12-25T04:09:53.717904 MCTrack exit 16 -15",
+        "2026-12-25T04:10:03.729138 MCTrack launch 17 1523874",
+        "2026-12-25T04:15:33.734150 MCTrack heartbeat expired 17 1523874",
+        "2026-12-25T04:15:33.735499 MCTrack exit 17 -15",
+        "2026-12-25T04:15:43.747164 MCTrack launch 18 1532272",
+        "2026-12-25T04:19:13.752968 MCTrack heartbeat expired 18 1532272",
+        "2026-12-25T04:19:13.770383 MCTrack exit 18 -15",
+        "2026-12-25T04:19:23.781506 MCTrack launch 19 1540228",
+        "2026-12-25T10:54:23.093478 MCTrack exit 19 0"
+      ],
+      "mode": "DDP through attempt 5, then single rank if recovery required"
+    }
+  },
+  "A_common": "Original YOLOX-X base + normalized fish RGB archive 512-D, image coordinates, cached replay on CPU, area > 100, no future interpolation or person aspect ratio filtering",
+  "B_common": "official DLA34, generic ImageNet init, 1 fish category, 256x448 (shared memory budget), Adam 0.000125, previous heatmap + ltrb_amodal + same_aug; official 0.4 track, 0.5 pre",
+  "test_frames": {
+    "BT-002": 493,
+    "BT-004": 763,
+    "MSK-003": 629,
+    "PF-002": 3000,
+    "SN-009": 4500,
+    "SN-011": 4500,
+    "SN-014": 2100
+  },
+  "script_sha256": {
+    "a.py": "9405917f5c6fec522b275d76e9355f063ed2db06ba9faa33ba56019d084840b7",
+    "plug.py": "b2dc3f479b488b78ff7c3b834be0c20e7cdcf92b7be239991bf45bb594b68ff1",
+    "base.py": "f139c267e202fdd3cae1d16a8c0b229fdc420ef925670ddf61eaf76267e0a969",
+    "guard.py": "0d0c27970d13399374d9c5a8bd1aef2c897170e821f6c96b09fcb56a36e1f21a",
+    "train.py": "700f6f0d227c61d8e8b8c07bbf90a9bac93349293c171cbe93ae262e93b990c9",
+    "train_v1.py": "45bb1468fe3a1194b4fe5bf688836ac7f0d1b2d66d3c21fa648d2fba5e0ff116",
+    "train_v2.py": "2a9c10d6135bcf6fc55924486c18e561c3cceb1fb1df84a25e55a97cc2b1f2b6",
+    "guard_v1.py": "7751facaf3360cb4e767ccafa0731f207774ed716f68076e20cd97ac589734f4",
+    "guard_v2.py": "b41a4506b612d2ff0760da6ab1844c25c388a46c6d32966517c6064f5d54481d",
+    "single.py": "19c9f0e231606c976d1e92f269ff6b6c12cc35ac8a08de9f05f9d56ed5c34211",
+    "single_v1.py": "d716646ee106a3d91fcead37aaec6b8d31ed9af912ac454b19539fc28198e817",
+    "single_guard.py": "354c7e4e6e1c1a88b67edc740400ace1ab4926b6e284fadc760f8139120f7881",
+    "recover_v2.py": "ad126fc0f60a6ca1455c975b3019f573da5494158dd0fb6f62c0b8ce78f6e677",
+    "gpu_v2.sh": "20e89fb44c09b7e3241a001f8aeb1dc0f07d3e2eeb551f42344932a15dd99643",
+    "gpu_ddp": "4ff91d5650eb9beff1667cada845610e2fa4e15e9b5989429cbc668cbcd08f06",
+    "recover.py": "e0e47c6578d6a9243b7a498ac9f5f26252950e9891d15ccb5de2a1dbba9af01e",
+    "infer_b.py": "562e36741437ccf7a8de2c7f8ca95e63142ba76ca50439770e55ed48e3e1c84f",
+    "infer_b_v1.py": "99ff709e0d9aefd6d281439688a2eef7422b1dbdcce51403140e740264da4b3f",
+    "infer_b_v2.py": "3a2c5aa2d9e9769896be723229879b7e9f3b9a6c46ac5eb32c5099d2c9d1d02f",
+    "test_b.py": "210da5d1bd4c458fdd75456df35ad83810c78f20bd5ddc573704f7b524bc3781",
+    "gpu_before32": "6dc8f0087973d82121f3fc054bf672073c632722d2f51e971a542f90d0a0a453",
+    "single_guard_before32.py": "e9e2cb038f9e631fbe1bddd865dd50ac9fb7799c5920f06e0ce0daaa9f64de55",
+    "gpu": "37ec3cf9b3bc7f6ac86ba7cdc355bf9fb42ff46a0d4e9937351c30d8763ffa57",
+    "cpu": "aacecdf67a5aeadad56a98e2d1eb91bf34a15df8db3cc159f34658ff0ce47857",
+    "cold.py": "9c13ab442ede62397b3f34afbfc9bb5adc51ab99b450da82217a6fe99f81a3fb",
+    "extra.py": "8220014942f9ffc354bc1a4c4294fa6f33199df4fdf39c0ebdcbf4e26b31d14e",
+    "test_audit.py": "d5ced29d7e51e55b8a1474b68eb4dc77f2af718d0f16a225ed02371d47f8085e",
+    "score.py": "24c9c8e7f3cc5c45b61f2b68c199fe80a5a8d022eeff4a704725404078fbaf9f",
+    "audit.py": "df13ef4e65134d84c19a466c3e4eb5ec9323247d68e68651946c296f1252da85",
+    "freeze.py": "42d9cde3eb5d5d645d87a3b3a9bb32d284ced453105401fa8ca59d83353b7f6f"
+  }
+}
